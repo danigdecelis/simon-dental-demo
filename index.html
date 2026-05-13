@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simón Dental Studio — Dr. Sebastián Simón</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0F2744;
+    --navy-mid: #1A3A5C;
+    --gold: #C8A96E;
+    --gold-light: rgba(200,169,110,0.12);
+    --white: #FFFFFF;
+    --cream: #FAF8F5;
+    --body: #4A5568;
+    --muted: #8898A8;
+    --border: rgba(200,169,110,0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--navy); background: var(--white); }
+
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(15,39,68,0.97); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 48px; height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 700; color: var(--white); letter-spacing: 0.5px; }
+  .nav-logo span { color: var(--gold); }
+  .nav-cta {
+    background: transparent; color: var(--gold); border: 1px solid var(--gold);
+    padding: 10px 22px; font-size: 13px; font-weight: 600; text-decoration: none;
+    border-radius: 3px; transition: all 0.2s; letter-spacing: 0.5px;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  .hero {
+    min-height: 100vh; background: var(--navy);
+    display: flex; align-items: center; padding: 100px 48px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero-ornament {
+    position: absolute; top: 0; right: 0; width: 50%;
+    height: 100%; background: linear-gradient(135deg, transparent 40%, rgba(200,169,110,0.04) 100%);
+  }
+  .hero-line { position: absolute; top: 0; right: 40%; width: 1px; height: 100%; background: linear-gradient(to bottom, transparent, rgba(200,169,110,0.15), transparent); }
+  .hero-inner { max-width: 1100px; margin: 0 auto; width: 100%; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .hero-tag { font-size: 11px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+  .hero-tag::before { content: ''; display: block; width: 30px; height: 1px; background: var(--gold); }
+  .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 4.5vw, 58px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 24px; letter-spacing: -0.3px; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub { font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.8; margin-bottom: 40px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-gold { background: var(--gold); color: var(--navy); padding: 15px 32px; font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 3px; transition: all 0.2s; letter-spacing: 0.3px; }
+  .btn-gold:hover { background: #B8995E; }
+  .btn-outline { background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); padding: 15px 26px; font-size: 14px; text-decoration: none; border-radius: 3px; transition: border-color 0.2s; }
+  .hero-right { display: flex; flex-direction: column; gap: 2px; }
+  .metric-card { background: rgba(255,255,255,0.04); border: 1px solid var(--border); padding: 22px 28px; transition: background 0.2s; }
+  .metric-card:first-child { border-radius: 10px 10px 0 0; }
+  .metric-card:last-child { border-radius: 0 0 10px 10px; }
+  .metric-card:hover { background: rgba(200,169,110,0.06); }
+  .m-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .m-val { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--white); }
+  .m-desc { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+  .stats-bar { background: var(--gold); padding: 22px 48px; display: flex; justify-content: center; }
+  .stat-item { text-align: center; padding: 0 44px; border-right: 1px solid rgba(15,39,68,0.2); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--navy); display: block; }
+  .stat-lbl { font-size: 12px; color: rgba(15,39,68,0.7); font-weight: 500; }
+
+  section { padding: 80px 48px; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; display: block; }
+  .section-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3.5vw, 42px); font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+  .section-sub { font-size: 16px; color: var(--body); line-height: 1.7; max-width: 540px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .servicios { background: var(--cream); }
+  .serv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .serv-item { background: var(--white); padding: 32px 28px; border-bottom: 2px solid transparent; transition: all 0.25s; }
+  .serv-item:hover { border-bottom-color: var(--gold); box-shadow: 0 4px 20px rgba(15,39,68,0.08); }
+  .serv-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--gold); opacity: 0.4; margin-bottom: 14px; display: block; }
+  .serv-item h3 { font-weight: 700; font-size: 16px; color: var(--navy); margin-bottom: 10px; }
+  .serv-item p { font-size: 13px; color: var(--body); line-height: 1.65; }
+
+  .doctor { background: var(--navy); }
+  .doctor .section-label { color: var(--gold); }
+  .doctor .section-h2 { color: var(--white); }
+  .doctor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-top: 48px; }
+  .doctor-info p { font-size: 16px; color: rgba(255,255,255,0.65); line-height: 1.8; margin-bottom: 24px; }
+  .creds { display: flex; flex-direction: column; gap: 12px; }
+  .cred-row { display: flex; align-items: flex-start; gap: 12px; }
+  .cred-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-top: 7px; flex-shrink: 0; }
+  .cred-row span { font-size: 14px; color: rgba(255,255,255,0.75); }
+  .doctor-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ds-card { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 24px 20px; text-align: center; }
+  .ds-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--gold); display: block; }
+  .ds-lbl { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  .cta-section { background: var(--cream); padding: 80px 48px; text-align: center; border-top: 1px solid var(--border); }
+  .cta-h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 4vw, 46px); font-weight: 700; color: var(--navy); margin-bottom: 16px; }
+  .cta-sub { font-size: 17px; color: var(--body); margin-bottom: 40px; max-width: 460px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+  footer { background: var(--navy); padding: 28px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-weight: 700; color: var(--white); }
+  .footer-logo span { color: var(--gold); }
+  footer p { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    section, .hero, .cta-section { padding: 60px 20px; }
+    .hero-inner, .doctor-grid { grid-template-columns: 1fr; gap: 40px; }
+    .serv-grid { grid-template-columns: 1fr; }
+    .doctor-stats { grid-template-columns: 1fr 1fr; }
+    .stat-item { border-right: none; padding: 8px 20px; }
+    footer { flex-direction: column; gap: 10px; text-align: center; padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo"><span>Simón</span> Dental Studio</div>
+  <a href="https://wa.me/595985864906" target="_blank" class="nav-cta">Reservar Turno</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-ornament"></div>
+  <div class="hero-line"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Odontólogo · Asunción</div>
+      <h1>La sonrisa que querés, <em>con quien sabe hacerlo.</em></h1>
+      <p class="hero-sub">El Dr. Sebastián Simón combina ortodoncia, rehabilitación oral y estética dental en un estudio donde cada detalle importa.</p>
+      <div class="hero-btns">
+        <a href="https://wa.me/595985864906" target="_blank" class="btn-gold">Reservar Turno por WhatsApp</a>
+        <a href="#servicios" class="btn-outline">Ver Servicios</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="metric-card">
+        <div class="m-label">Calificación</div>
+        <div class="m-val">5.0 ★</div>
+        <div class="m-desc">16 reseñas verificadas en Google</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Especialidades</div>
+        <div class="m-val">Ortodoncia</div>
+        <div class="m-desc">Ortopedia · Rehabilitación oral</div>
+      </div>
+      <div class="metric-card">
+        <div class="m-label">Ubicación</div>
+        <div class="m-val">O'Higgins</div>
+        <div class="m-desc">Asunción, Paraguay</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">5.0 ★</span><div class="stat-lbl">Puntuación perfecta</div></div>
+  <div class="stat-item"><span class="stat-num">16</span><div class="stat-lbl">Reseñas Google</div></div>
+  <div class="stat-item"><span class="stat-num">3K+</span><div class="stat-lbl">Seguidores Instagram</div></div>
+  <div class="stat-item"><span class="stat-num">Cierra 21hs</span><div class="stat-lbl">Horario extendido</div></div>
+</div>
+
+<section class="servicios" id="servicios">
+  <div class="container">
+    <span class="section-label">Servicios</span>
+    <h2 class="section-h2">Tratamientos que transforman</h2>
+    <p class="section-sub">Cada paciente es único. Diseñamos tu plan de tratamiento desde cero, sin protocolos genéricos.</p>
+    <div class="serv-grid">
+      <div class="serv-item"><span class="serv-num">01</span><h3>Ortodoncia</h3><p>Brackets metálicos, cerámicos y alineadores para corregir la posición dental con precisión y estética.</p></div>
+      <div class="serv-item"><span class="serv-num">02</span><h3>Ortopedia Maxilar</h3><p>Corrección temprana de alteraciones del crecimiento óseo y dental en niños y adolescentes.</p></div>
+      <div class="serv-item"><span class="serv-num">03</span><h3>Rehabilitación Oral</h3><p>Restauración funcional y estética completa de la boca. Coronas, puentes y prótesis de alta calidad.</p></div>
+      <div class="serv-item"><span class="serv-num">04</span><h3>Blanqueamiento</h3><p>Técnica LED con productos profesionales para resultados inmediatos y duraderos.</p></div>
+      <div class="serv-item"><span class="serv-num">05</span><h3>Carillas de Porcelana</h3><p>Transformación estética permanente. Carillas mínimamente invasivas para la sonrisa que siempre quisiste.</p></div>
+      <div class="serv-item"><span class="serv-num">06</span><h3>Implantes Dentales</h3><p>Reemplazo definitivo con implantes de titanio. Resultados naturales, permanentes y sin mantenimiento.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="doctor">
+  <div class="container">
+    <span class="section-label">El Doctor</span>
+    <h2 class="section-h2">Dr. Sebastián Simón</h2>
+    <div class="doctor-grid">
+      <div class="doctor-info">
+        <p>Odontólogo especializado en ortodoncia, ortopedia maxilofacial y rehabilitación oral. Con formación de posgrado y actualizaciones constantes, el Dr. Simón atiende pacientes de todas las edades con un enfoque personalizado y orientado a resultados.</p>
+        <div class="creds">
+          <div class="cred-row"><div class="cred-dot"></div><span>Odontólogo graduado</span></div>
+          <div class="cred-row"><div class="cred-dot"></div><span>Especialista en Ortodoncia y Ortopedia</span></div>
+          <div class="cred-row"><div class="cred-dot"></div><span>Rehabilitación Oral avanzada</span></div>
+          <div class="cred-row"><div class="cred-dot"></div><span>3.200+ seguidores en Instagram (@drsebasimon)</span></div>
+        </div>
+      </div>
+      <div class="doctor-stats">
+        <div class="ds-card"><span class="ds-num">5.0</span><div class="ds-lbl">Estrellas Google</div></div>
+        <div class="ds-card"><span class="ds-num">16</span><div class="ds-lbl">Reseñas verificadas</div></div>
+        <div class="ds-card"><span class="ds-num">3K+</span><div class="ds-lbl">Pacientes en Instagram</div></div>
+        <div class="ds-card"><span class="ds-num">21:00</span><div class="ds-lbl">Cierre del consultorio</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <span class="section-label">Siguiente paso</span>
+  <h2 class="cta-h2">Tu consulta inicial sin costo</h2>
+  <p class="cta-sub">Conocé el plan personalizado que el Dr. Simón tiene para tu caso. Reservá tu turno hoy por WhatsApp.</p>
+  <a href="https://wa.me/595985864906" target="_blank" class="btn-gold" style="display:inline-block; font-size:15px; padding:17px 36px;">Reservar por WhatsApp</a>
+</section>
+
+<footer>
+  <div class="footer-logo"><span>Simón</span> Dental Studio</div>
+  <p>O'Higgins, Asunción · 2026</p>
+</footer>
+</body>
+</html>
